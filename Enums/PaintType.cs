@@ -1,4 +1,4 @@
-namespace Sample2.Enums;
+namespace PaintManagementSystem.Enums;
 
 public enum PaintType
 {

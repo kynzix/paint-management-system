@@ -1,15 +1,15 @@
 using System;
-using Sample2.Enums;
-using Sample2.Interfaces;
+using PaintManagementSystem.Enums;
+using PaintManagementSystem.Interfaces;
 
-namespace Sample2.Models;
+namespace PaintManagementSystem.Models;
 
 public class Paint : IProduct
 {
     
     public Paint(PaintType paintType)
     {
-        PaintType = PaintType.Unknown
+        PaintType = paintType;
     }
 
     
@@ -21,7 +21,7 @@ public class Paint : IProduct
     {
         if(value <= 0)
         {
-            throw new Exception("Value is invalid")
+            throw new Exception("Value is invalid");
         }
 
         Price = value;

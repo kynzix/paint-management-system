@@ -1,8 +1,8 @@
 using System;
 
-namespace Sample2.Interfaces;
+namespace PaintManagementSystem.Interfaces;
 
-public interface Interface
+public interface IProduct
 {
-
+    decimal CalculatePrice();
 }
