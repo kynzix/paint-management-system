@@ -8,20 +8,49 @@ public class Program
 {
     public static void Main(string[] args)
     {
-        PaintSpecification specification =
+        PaintSpecification baseCoatSpecification =
             new PaintSpecification("White", 10);
 
-        PaintProduct product =
+        PaintSpecification glossySpecification =
+            new PaintSpecification("Blue", 4);
+
+        PaintSpecification matteSpecification =
+            new PaintSpecification("Grey", 15);
+
+        PaintProduct baseCoat =
             new PaintProduct(
                 "Premium Base Coat",
                 PaintType.BaseCoat,
-                specification,
+                baseCoatSpecification,
                 100m
             );
 
-        Console.WriteLine("Available Product");
-        Console.WriteLine("-----------------");
+        PaintProduct glossyPaint =
+            new PaintProduct(
+                "Ocean Gloss Paint",
+                PaintType.Glossy,
+                glossySpecification,
+                75m
+            );
 
-        product.DisplayInfo();
+        PaintProduct mattePaint =
+            new PaintProduct(
+                "Interior Matte Paint",
+                PaintType.Matte,
+                matteSpecification,
+                120m
+            );
+
+        Console.WriteLine("Available Products");
+        Console.WriteLine("==================");
+        Console.WriteLine();
+
+        baseCoat.DisplayInfo();
+        glossyPaint.DisplayInfo();
+        mattePaint.DisplayInfo();
+
+        Order order = new Order(baseCoat, 2);
+
+        order.DisplayOrder();
     }
 }
