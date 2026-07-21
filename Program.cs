@@ -1,12 +1,27 @@
-﻿using PaintManagementSystem.Enums;
+﻿using System;
+using PaintManagementSystem.Enums;
 using PaintManagementSystem.Models;
 
-PaintType paintType = PaintType.Basic;
+namespace PaintManagementSystem;
 
-Console.WriteLine((int)paintType);
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        PaintSpecification specification =
+            new PaintSpecification("White", 10);
 
-Paint paint = new Paint(paintType);
+        PaintProduct product =
+            new PaintProduct(
+                "Premium Base Coat",
+                PaintType.BaseCoat,
+                specification,
+                100m
+            );
 
-Paint paint2 = new Paint(PaintType.LowSheen);
+        Console.WriteLine("Available Product");
+        Console.WriteLine("-----------------");
 
-paint.SetPrice(100);
+        product.DisplayInfo();
+    }
+}

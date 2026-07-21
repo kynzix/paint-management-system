@@ -2,7 +2,7 @@ using System;
 
 namespace PaintManagementSystem.Interfaces;
 
-public interface IProduct
+public interface IBuyable
 {
-    decimal CalculatePrice();
+    decimal GetFinalPrice();
 }
