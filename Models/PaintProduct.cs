@@ -9,6 +9,7 @@ public class PaintProduct : IBuyable
     public readonly decimal TaxRate;
 
     public const decimal DefaultDiscount = 0.05m;
+    public int ProductId { get; set; }
 
     public string Name { get; set; }
 
@@ -19,11 +20,13 @@ public class PaintProduct : IBuyable
     public decimal Price { get; set; }
 
     public PaintProduct(
+        int productId,
         string name,
         PaintType type,
         PaintSpecification specification,
         decimal price)
     {
+        ProductId = productId;
         Name = name;
         Type = type;
         Specification = specification;
@@ -53,6 +56,7 @@ public class PaintProduct : IBuyable
 
     public void DisplayInfo()
     {
+        Console.WriteLine($"Product ID: {ProductId}");
         Console.WriteLine($"Name: {Name}");
         Console.WriteLine($"Type: {Type}");
 
